@@ -16,12 +16,12 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - run: gradle -p src assembleDebug
-      - run: cp src/app/build/outputs/apk/debug/app-debug.apk YouLexity-beta2.apk
+      - run: cp src/app/build/outputs/apk/debug/app-debug.apk YouLexity-beta3.apk
       - run: >
-          gh release create "beta2-${{ github.run_number }}"
-          YouLexity-beta2.apk ./*.zip
+          gh release create "beta3-${{ github.run_number }}"
+          YouLexity-beta3.apk ./*.zip
           --target "${{ github.sha }}"
-          --title "YouLexity Beta 2 (сборка ${{ github.run_number }})"
+          --title "YouLexity Beta 3 (сборка ${{ github.run_number }})"
           --notes "Тестовая сборка. Нужен свой API-ключ."
           --prerelease
         env:
